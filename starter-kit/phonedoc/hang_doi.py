@@ -43,7 +43,7 @@ class LinkedQueue:
             self.head = new_node
             self.tail = new_node
         else:
-            new_node.next = self.tail
+            self.tail.next = new_node
             self.tail = new_node
         self._size += 1
         
@@ -53,7 +53,7 @@ class LinkedQueue:
         if self.is_empty():
             raise IndexError("hàng đợi rỗng")
         value = self.head.value
-        self.head.next = self.head
+        self.head = self.head.next
         if self.head is None:
             self.tail = None
         self._size -= 1
@@ -66,20 +66,19 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
+        truoc = None
+        hien_tai = self.head
+        while hien_tai is not None and hien_tai.value != value:
+            truoc = hien_tai
+            hien_tai = hien_tai.next
+        if hien_tai is None:
+            return False
+        if truoc is None:
+            self.head = hien_tai.next
+        else:
+            truoc.next = hien_tai.next
+        if hien_tai is self.tail:
+            self.tail = truoc
+        self._size -= 1
+        return True
         
-        prev = None
-        current = self.head
-        
-        while current is not None:
-            if current.value == value:
-                if prev is None:
-                    self.head = current.next
-                else:
-                    prev.next = current.next
-                
-                if current is self.tail:
-                    self.tail = prev
-                return True
-            prev = current
-            current = current.next
-        return False
