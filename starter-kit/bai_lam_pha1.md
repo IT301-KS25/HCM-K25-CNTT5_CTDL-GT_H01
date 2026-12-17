@@ -60,4 +60,3 @@
 
 (Viết 1-2 câu – xoá dòng này)
 
-https://github.com/IT301-KS25/HCM-K25-CNTT5_CTDL-GT_H01.git
